@@ -1,0 +1,153 @@
+export const metadata = {
+  name: "Hingelight",
+  summary:
+    "Katlanan telefonun açısıyla oynanan, sakin bir iPhone ışık bulmacası. Bir geliştirici arkadaşımla birlikte yapıyoruz ve App Store'a hazırlanıyor. RealityKit tahtası, arayüz, iPhone Duo yerleşimleri, satın alma akışı ve marka üzerinde çalıştım; iki dilli Next.js sitesini de ben geliştirdim.",
+  gallery: [
+    {
+      src: "/projects/hingelight/overview.jpg",
+      alt: "Açık iPhone Duo'da bir Hingelight bölümü: menteşenin üzerinden geçip hedefleri yakan iki amber ışın; yanında iPhone'daki ana menü",
+      caption: "Genel bakış",
+      width: 3200,
+      height: 2000,
+    },
+    {
+      src: "/projects/hingelight/board.jpg",
+      alt: "Zincir bölümü: bir kaynak, bir ayna taşı ve bir ayırıcı ışınları menteşenin üzerinden iki hedefe yolluyor; iletki 90 dereceyi gösteriyor",
+      caption: "Tahta: ayna taşı ve ayırıcı",
+      width: 3200,
+      height: 2000,
+    },
+    {
+      src: "/projects/hingelight/worlds.jpg",
+      alt: "Üç iPhone ekranı: 3D dioramalı ana menü, bölüm ızgarasıyla İlk ışık dünyası ve açı kaydırıcısıyla bir bölüm",
+      caption: "Menü, dünya sayfası ve kaydırıcı",
+      width: 3200,
+      height: 2000,
+    },
+    {
+      src: "/projects/hingelight/duo.jpg",
+      alt: "Kapalı iPhone Duo'da bölümün adını taşıyan kitap kapağı; açık iPhone Duo'da iki yarıya yayılan ana menü",
+      caption: "iPhone Duo: kapalı ve açık",
+      width: 3200,
+      height: 2000,
+    },
+    {
+      src: "/projects/hingelight/landing.jpg",
+      alt: "Hingelight web sitesinin girişi: amber ışığın altında 3D katlanan bir tahta ve 'Every degree bends the light' başlığı",
+      caption: "Web sitesi",
+      width: 3200,
+      height: 2000,
+    },
+  ],
+};
+
+Hingelight, bir geliştirici arkadaşımla birlikte yaptığımız bir iPhone ışık bulmacası. Apple'ın
+katlanabilir telefonu iPhone Duo düşünülerek tasarlandı: ışının ne kadar uzağa düşeceğini menteşenin
+açısı, hangi yöne gideceğini ise çevirdiğiniz taş belirliyor. Oyun App Store'a hazırlanıyor, web
+sitesi ise şimdiden yayında.
+
+## Bağlam
+
+Bir telefonu katlamak çoğunlukla daha büyük bir ekran demek. Biz menteşenin oyunun kendisi olmasını
+istedik. Ekranın her yarısı bir tahta. Bir yarıdaki kaynak, ışını havaya yolluyor; ışın menteşenin
+üzerinden geçip öbür yarıya düşüyor. Telefonu biraz açınca ışın daha uzağa düşüyor, biraz kapatınca
+kısa kalıyor. Bütün hedefler yanınca bölüm çözülüyor.
+
+İşi iki kısıt şekillendirdi. Her bölüm **katlanmayan bir iPhone'da da oynanabilmeliydi**, çünkü
+oyuncuların çoğunun Duo'su olmayacak. Tempo da **sakin** kalmalıydı: süre yok, can yok, reklam yok.
+
+İşi paylaştık. Bulmaca motoru ve bölüm üreticisi büyük ölçüde arkadaşımın işi. Benim payım 3D tahta
+ve arayüz, iPhone Duo uyarlaması, satın alma akışı ve App Store hazırlığı, logo ve web sitesiydi.
+Aşağıda bu kısmı anlatıyorum.
+
+## Neler geliştirdim
+
+- **3D tahta.** Tahta bir RealityKit sahnesi: parlak iki yarı, ayna taşları, ayırıcılar ve havada
+  kavis çizip düştüğü yeri aydınlatan ışınlar. Işın boyunca akan ışığı bir Metal shader çiziyor.
+  Taşları yerleştiren kamera hesabı dokunuşları da okuyor; böylece parmağınız gördüğünüz taşı
+  tutuyor.
+- **Oyunun parçalarından bir menü.** Beş dünyanın her biri, oyunun kendi taşlarıyla kurulmuş canlı
+  bir 3D diorama. Kaydırınca tahta yerinde kalıyor, taşlar değişiyor; dokununca kamera dünyanın
+  sayfasına dalıyor.
+- **Elde hissedilen geri bildirim.** Telefon katlanırken her iki derecede bir hafif bir titreşim
+  geliyor; oynanabilir aralığın sınırlarında ve ışın başka bir taşa ulaştığında titreşim değişiyor.
+  Arayüz sesleri ve resimli bir ipucu kartı bunu tamamlıyor. Efektler Hareketi Azalt ayarına uyuyor.
+
+<ImageRow
+  images={[
+    { src: "/projects/hingelight/app-store/tr/01.jpg", alt: "App Store görseli 'Her derece ışığı oynatır': iki hedefi yanan bir bölüm ve 104 derecedeki açı kaydırıcısı", width: 1206, height: 2622 },
+    { src: "/projects/hingelight/app-store/tr/02.jpg", alt: "App Store görseli 'Çevir: yönü sen belirle': ışınını hedefe yöneltmek için çevrilen bir taş", width: 1206, height: 2622 },
+    { src: "/projects/hingelight/app-store/tr/03.jpg", alt: "App Store görseli 'Ayna ve ayırıcıyla zincir kur': ayna taşından ve ayırıcıdan geçen bir ışın", width: 1206, height: 2622 },
+  ]}
+/>
+
+- **Her konumda iPhone Duo.** Telefon açıkken menü ve satın alma ekranı menteşenin iki yanına
+  bölünüyor. Dümdüz dururken oyun, telefonu biraz katlamanızı sessizce öneriyor. Kapalıyken dış
+  ekran, üzerinde bölümün adı yazan bir kitap kapağına dönüşüyor; telefonu açınca kapak da açılıyor.
+
+<ImageRow
+  images={[
+    { src: "/projects/hingelight/app-store/tr/05.jpg", alt: "App Store görseli 'Aç, ışık hazır': kapalı iPhone Duo'nun dış ekranında oyunun kitap kapağı", width: 1398, height: 2034 },
+  ]}
+/>
+
+- **Satın alma.** İlk iki dünya ücretsiz, kalanını tek bir satın alma açıyor. Oyundaki bütün teklifler
+  aynı ekrana gidiyor. Bu ekran ücretli dünyaları canlı dioramalar olarak gösteriyor ve hiçbir zaman
+  kendiliğinden açılmıyor. Satın almalar RevenueCat üzerinden yürüyor; işlem tamamlanınca sahne ışın
+  ışın aydınlanıyor.
+
+<ImageRow
+  images={[
+    { src: "/projects/hingelight/app-store/tr/04.jpg", alt: "App Store görseli 'İlk 24 bölüm ücretsiz. Reklam yok': ana menüdeki diorama ve ilk dünyanın bölüm ızgarası", width: 1206, height: 2622 },
+  ]}
+/>
+
+- **Marka ve mağaza.** Logo kitini ve uygulama simgesini ilk fikirlerden kullanım kılavuzuna kadar
+  hazırladım. App Store görsellerini Figma'da, iPhone ve Duo'nun iki ekranı için Türkçe ve İngilizce
+  tasarladım.
+- **Web sitesi.** Statik olarak üretilen, iki dilli bir Next.js 16 sitesi. Kuralları animasyonla
+  anlatan bir tanıtımın yanında App Store'un istediği gizlilik, kullanım koşulları ve destek
+  sayfalarını içeriyor. Girişteki tahta, oyundaki tahtanın three.js uyarlaması: ölçüleri, renkleri ve
+  kamerası aynı.
+
+## Kararlar ve ödünleşimler
+
+**Açıyı yalnızca menteşe belirliyor.** Bir süre, dümdüz duran bir Duo'da ekrandaki kaydırıcı
+görünüyordu. Kullanışlıydı ama oyunun asıl meselesini atlamaya izin veriyordu. Artık Duo'da tek
+kumanda menteşe; kaydırıcı yalnızca katlanmayan iPhone'larda var. İkisi de aynı bölümlere ve aynı
+çözümlere çıkıyor.
+
+**Kurallar ayrı, görüntü ayrı.** Oyunun kuralları, içinde arayüz kodu olmayan ve kendi testleri
+bulunan bir Swift paketinde duruyor; 3D sahne yalnızca o anki durumu çiziyor. Bu sayede tahtanın
+bütün görünümünü, bir bölümün nasıl kazanıldığına dokunmadan değiştirebildik.
+
+**Olabildiğince az veri.** RevenueCat, uygulamadaki tek üçüncü taraf SDK. Varsayılan ayarı bir cihaz
+kimliği de gönderiyor; bunu kapattım. Uygulamadaki gizlilik metnini ve gizlilik politikasını da geriye
+ne kaldığını açıkça söyleyecek şekilde yeniden yazdım: anonim bir kimlikle satın alma geçmişi.
+
+**3D, yalnızca uygun olduğu yerde.** Web sitesinde önce her zaman düz bir SVG tahta görünüyor, 3D tahta
+onun üzerinde yavaşça beliriyor. Hareketi azaltan, veri tasarrufu kullanan ya da cihazı yeterince
+güçlü olmayan ziyaretçilerde düz tahta kalıyor. Metinler JavaScript olmadan da okunuyor.
+
+## Zorluklar
+
+**Duo olmadan Duo oyunu yapmak.** Menteşeyi de Duo yerleşimlerini de henüz gerçek bir iPhone Duo'da
+deneyemedik. Simülatör yalnızca birkaç sabit konum sunuyor ve hiçbiri oyunun oynandığı 60–120°
+aralığında değil. Bu yüzden denemelerin çoğu sıradan bir iPhone'da, kaydırıcıyla yapıldı. Simülatör
+yine de bir şeyler öğretti: sistem, telefon daha 62°'deyken "kapalı" diyebiliyor; bu nedenle kapak
+ancak açı 40°'nin altına inince görünüyor. Menteşenin elde ne kadar akıcı hissettirdiği hâlâ açık bir
+soru. Yayından önce Duo sahibi biriyle test yapmak listemizde.
+
+**Her bölümü çökerten bir efekt.** Tahtanın ilk sürümünde parıltı için bir bloom efekti vardı. Gerçek
+bir iPhone'da, herhangi bir bölüm açılır açılmaz RealityKit'in içinde çöküyordu. Efekti sahnenin başka
+bir aşamasına taşımak da işe yaramayınca kaldırdım. Parıltıyı şimdi her ışını saran yarı saydam bir
+dış katman veriyor.
+
+**Tahtayı sıçratmadan değiştirmek.** Web sitesinde düz tahtadan 3D tahtaya geçiş, sayfayı yaklaşık
+yarım saniye donduruyor, sonra da görüntü bir anda değişiyordu. Shader'ları asenkron derlemek ve yeni
+tahtayı eskisinin üzerinde yavaşça belirtmek ikisini de çözdü.
+
+**Yapay zekâ destekli, yine de gözden geçirilmiş.** Süreç boyunca kodlama ajanlarıyla çalıştık. Onları,
+kararları ve kuralları kaydeden bir depo rehberi yönlendirdi. Otomatik kontroller motorun testlerini
+çalıştırıyor, uygulamayı derliyor ve eksik bir çeviri varsa hata veriyor. Ajanlar bizi hızlandırdı;
+iki kişiyi ve araçlarını aynı oyunda buluşturan ise bu kurallar oldu.

@@ -33,6 +33,10 @@ interface ProjectContentModule {
  * template-literal import path.
  */
 const projectContent = {
+  hingelight: {
+    en: () => import("@/content/projects/hingelight.en.mdx"),
+    tr: () => import("@/content/projects/hingelight.tr.mdx"),
+  },
   tastemap: {
     en: () => import("@/content/projects/tastemap.en.mdx"),
     tr: () => import("@/content/projects/tastemap.tr.mdx"),

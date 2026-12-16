@@ -1,0 +1,152 @@
+export const metadata = {
+  name: "Hingelight",
+  summary:
+    "A calm light puzzle for iPhone where the angle of a folding phone is the control, built with a developer friend and on its way to the App Store. I worked on the RealityKit board, the interface, the iPhone Duo layouts, the purchase flow and the brand, and built the bilingual Next.js site.",
+  gallery: [
+    {
+      src: "/projects/hingelight/overview.jpg",
+      alt: "A Hingelight level on the open iPhone Duo, with two amber beams crossing the hinge onto lit targets, beside the main menu on iPhone",
+      caption: "Overview",
+      width: 3200,
+      height: 2000,
+    },
+    {
+      src: "/projects/hingelight/board.jpg",
+      alt: "The Chain level: a source, a mirror tile and a splitter send beams across the hinge to two targets, with a protractor reading 90 degrees",
+      caption: "The board: mirror tile and splitter",
+      width: 3200,
+      height: 2000,
+    },
+    {
+      src: "/projects/hingelight/worlds.jpg",
+      alt: "Three iPhone screens: the main menu with a 3D diorama, the First Light world with its level grid, and a level with the angle slider",
+      caption: "Menu, world page and slider",
+      width: 3200,
+      height: 2000,
+    },
+    {
+      src: "/projects/hingelight/duo.jpg",
+      alt: "The iPhone Duo closed, showing a book-like cover with the level's name, and open, showing the main menu across both halves",
+      caption: "iPhone Duo, closed and open",
+      width: 3200,
+      height: 2000,
+    },
+    {
+      src: "/projects/hingelight/landing.jpg",
+      alt: "The Hingelight website's hero: a 3D folding board under amber light with the heading 'Every degree bends the light'",
+      caption: "Website",
+      width: 3200,
+      height: 2000,
+    },
+  ],
+};
+
+Hingelight is a light puzzle for iPhone, made together with a developer friend. It is designed around
+the iPhone Duo, Apple's folding iPhone: the angle of the hinge decides how far a beam of light
+reaches, and turning a piece decides where it goes. The game is being prepared for the App Store. Its
+website is already live.
+
+## Context
+
+Folding a phone is usually a way to get a bigger screen. We wanted the hinge to be the game itself.
+Each half of the screen is a board. A source on one half sends a beam up and over the hinge, and it
+lands on the other half. Open the phone a little and the beam lands further away; close it a little
+and it falls short. A level is solved when every target is lit.
+
+Two constraints shaped the work. Every level had to be **playable on an iPhone that doesn't fold**,
+because most players won't own a Duo. And the pace had to stay **calm**: no timers, no lives, no ads.
+
+The work was shared. The puzzle engine and the level generator are mostly my partner's. My part was
+the 3D board and the interface, the iPhone Duo adaptation, the purchase flow and App Store
+preparation, the logo and the website. The sections below cover that part.
+
+## What I built
+
+- **The 3D board.** The board is a RealityKit scene: glossy halves, mirror tiles, splitters, and beams
+  that arc through the air and light the surface where they land. A Metal shader draws the light
+  running along each beam. The same camera maths places the pieces and reads touches, so what you see
+  is what you grab.
+- **A menu made of the game.** Each of the five worlds is a live 3D diorama built from the game's own
+  pieces. Swiping swaps the pieces while the board stays, and tapping moves the camera into the
+  world's page.
+- **Feedback you can feel.** Haptics tick every two degrees as the phone folds, bump at the edges of
+  the playable range and tap when a beam reaches another tile. Interface sounds and an illustrated
+  hint card complete the set, and the effects respect Reduce Motion.
+
+<ImageRow
+  images={[
+    { src: "/projects/hingelight/app-store/en/01.jpg", alt: "App Store screenshot 'Every degree moves the light': a level with two lit targets and the angle slider at 104 degrees", width: 1206, height: 2622 },
+    { src: "/projects/hingelight/app-store/en/02.jpg", alt: "App Store screenshot 'Turn it. You aim the beam': a piece being turned to aim its beam at a target", width: 1206, height: 2622 },
+    { src: "/projects/hingelight/app-store/en/03.jpg", alt: "App Store screenshot 'Mirrors and splitters chain the path': a beam passing through a mirror tile and a splitter", width: 1206, height: 2622 },
+  ]}
+/>
+
+- **iPhone Duo, in every posture.** Open, the menu and the purchase screen split into two halves around
+  the hinge. Lying flat, the game quietly suggests folding the phone a little. Closed, the outer
+  display turns into a book cover with the level's name on it, and opening the phone swings the cover
+  open.
+
+<ImageRow
+  images={[
+    { src: "/projects/hingelight/app-store/en/05.jpg", alt: "App Store screenshot 'Open it. The light is ready': the closed iPhone Duo showing the game's book cover on its outer display", width: 1398, height: 2034 },
+  ]}
+/>
+
+- **The purchase.** The first two worlds are free, and a single purchase opens the rest. Every offer in
+  the game leads to one screen, which shows the paid worlds as live dioramas and never opens by
+  itself. Purchases go through RevenueCat. When one completes, the scene lights up beam by beam.
+
+<ImageRow
+  images={[
+    { src: "/projects/hingelight/app-store/en/04.jpg", alt: "App Store screenshot '24 levels free. No ads': the main menu diorama and the first world's level grid", width: 1206, height: 2622 },
+  ]}
+/>
+
+- **Brand and store.** I made the logo kit and the app icon, from concepts to guidelines, and designed
+  the App Store screenshots in Figma, in English and Turkish, for iPhone and for both displays of the
+  Duo.
+- **The website.** A statically generated Next.js 16 site in both languages, with an animated
+  introduction to the rules plus the privacy, terms and support pages the App Store asks for. Its
+  hero is a three.js port of the game's board, with the same units, colours and camera.
+
+## Decisions and trade-offs
+
+**The hinge alone sets the angle.** For a while a Duo lying flat showed the on-screen slider. It was
+convenient, and it let people skip the one thing the game is about. Now the hinge is the only control
+on a Duo, and the slider exists only on iPhones that don't fold. Both lead to the same levels and the
+same solutions.
+
+**Rules apart from pictures.** The game's rules live in a Swift package with no interface code and its
+own tests; the 3D scene only draws the current state. That made it possible to replace the whole look
+of the board without touching how a level is won.
+
+**As little data as possible.** RevenueCat is the app's only third-party SDK. Its default setup also
+sends a device identifier, so I switched that collection off and rewrote the in-app privacy text and
+the privacy policy to say exactly what is still sent: purchase history, under an anonymous ID.
+
+**3D only where it's welcome.** On the website a flat SVG board is always there first, and the 3D board
+fades in over it. Visitors with reduced motion, data saver or a modest device keep the flat version,
+and the text reads fine without JavaScript.
+
+## Challenges
+
+**Building for a Duo without a Duo.** Neither the hinge nor the Duo layouts have been tried on a real
+iPhone Duo yet. The simulator offers only a few fixed postures, none of them inside the 60–120° range
+where the game is played, so most play testing has used the slider on an ordinary iPhone. The
+simulator still taught us things: the system can report "closed" while the phone is still at 62°, so
+the cover waits until the angle drops below 40°. How smooth the hinge feels in the hand is still an
+open question, and a test with a Duo owner is on the list before release.
+
+**An effect that crashed every level.** The first version of the board had a bloom effect for the
+glow. On a real iPhone it crashed inside RealityKit as soon as any level opened. Moving it to another
+point in the scene's life didn't help, so I removed it. The glow now comes from a translucent outer
+layer around each beam.
+
+**Swapping a board without a jump.** On the website, the change from the flat board to the 3D one
+froze the page for about half a second and then cut abruptly. Compiling the shaders asynchronously
+and fading the new board in over the old one fixed both.
+
+**AI-assisted, still reviewed.** We worked with coding agents throughout, guided by a repository guide
+that records the decisions and the rules. Automated checks run the engine's tests, build the app and
+fail if a translation is missing. The agents made us faster; the rules kept two people and their
+tools working on the same game.
