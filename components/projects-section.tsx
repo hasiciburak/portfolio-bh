@@ -137,12 +137,19 @@ const ProjectsSection = ({
                     >
                       {project.name}
                       <span className="sr-only"> — {copy.details}</span>
-                      <span
+                      {/* Drawn, not typed: Nohemi has no "→", so a fallback font drew a tiny one. */}
+                      <svg
                         aria-hidden
-                        className="ml-2 inline-block text-zinc-400 transition-transform duration-300 group-hover:translate-x-1 dark:text-white/40"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2.5}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="ml-2 inline-block size-[0.85em] align-[-0.08em] text-zinc-400 transition-transform duration-300 group-hover:translate-x-1 dark:text-white/40"
                       >
-                        &rarr;
-                      </span>
+                        <path d="M4 12h16M13 5l7 7-7 7" />
+                      </svg>
                     </Link>
                   </RowHeading>
                   <p className="shrink-0 text-sm font-medium tabular-nums text-zinc-500 dark:text-white/45">
