@@ -18,6 +18,26 @@ export interface ProjectEntry {
 
 export const PROJECT_ENTRIES: ProjectEntry[] = [
   {
+    id: "hingelight",
+    year: "2026",
+    // Not on the App Store yet: add `appStoreUrl` once it is released.
+    liveUrl: "https://hingelight.vercel.app",
+    tech: [
+      { name: "Swift", icon: "swift" },
+      { name: "SwiftUI", icon: "apple" },
+      { name: "RealityKit", icon: null },
+      { name: "Metal", icon: null },
+      { name: "RevenueCat", icon: null },
+      { name: "Xcode", icon: "xcode" },
+      { name: "Next.js 16", icon: "nextjs" },
+      { name: "three.js", icon: null },
+      { name: "GSAP", icon: null },
+      { name: "Tailwind CSS v4", icon: "tailwind" },
+      { name: "Figma", icon: "figma" },
+      { name: "Vercel", icon: "vercel" },
+    ],
+  },
+  {
     id: "tastemap",
     year: "2026",
     appStoreUrl: "https://apps.apple.com/app/id6814514512",
