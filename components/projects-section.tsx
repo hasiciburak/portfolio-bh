@@ -137,12 +137,19 @@ const ProjectsSection = ({
                     >
                       {project.name}
                       <span className="sr-only"> — {copy.details}</span>
-                      <span
+                      {/* Drawn, not typed: Nohemi has no "→", so a fallback font drew a tiny one. */}
+                      <svg
                         aria-hidden
-                        className="ml-2 inline-block text-zinc-400 transition-transform duration-300 group-hover:translate-x-1 dark:text-white/40"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={2.5}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="ml-2 inline-block size-[0.85em] align-[-0.08em] text-zinc-400 transition-transform duration-300 group-hover:translate-x-1 dark:text-white/40"
                       >
-                        &rarr;
-                      </span>
+                        <path d="M4 12h16M13 5l7 7-7 7" />
+                      </svg>
                     </Link>
                   </RowHeading>
                   <p className="shrink-0 text-sm font-medium tabular-nums text-zinc-500 dark:text-white/45">
@@ -193,7 +200,18 @@ const ProjectsSection = ({
                         aria-label={`${copy.view_live} — ${project.name}`}
                         className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-base text-zinc-500 outline-none transition-colors hover:bg-zinc-950/5 hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-zinc-950/25 dark:text-white/50 dark:hover:bg-white/10 dark:hover:text-white dark:focus-visible:ring-white/35"
                       >
-                        <span aria-hidden>&#8599;</span>
+                        <svg
+                          aria-hidden
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth={2.25}
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                          className="size-[18px] shrink-0"
+                        >
+                          <path d="M6 18 18 6M8 6h10v10" />
+                        </svg>
                       </a>
                     ) : null}
                   </div>
