@@ -284,5 +284,52 @@
       "english": { "name": "English", "level": "C1 · working language for 4 years" },
       "german": { "name": "German", "level": "A2" }
     }
+  },
+  "booking": {
+    "open_external": "Open on Cal.com",
+    "close": "Close",
+    "frame_title": "Cal.com booking calendar",
+    "loading": "Loading the calendar…",
+    "ready": "Calendar loaded",
+    "failed_title": "The calendar didn't load",
+    "failed_body": "A content blocker or the connection may be in the way. The same calendar is on Cal.com.",
+    "retry": "Try again"
+  },
+  "command_menu": {
+    "title": "Command menu",
+    "placeholder": "Search pages and commands…",
+    "close": "Close",
+    "empty": "Nothing matches “{query}”",
+    "results": "{count} results",
+    "results_one": "1 result",
+    "active": "Active",
+    "groups": {
+      "actions": "Quick actions",
+      "pages": "Pages",
+      "sections": "On the home page",
+      "preferences": "Language and theme"
+    },
+    "copy_email": "Copy email address",
+    "copied": "Email address copied",
+    "copy_failed": "Couldn't copy the address",
+    "download_cv": "Download CV",
+    "case_study": "Case study",
+    "sections": {
+      "why-hire": "Why work with me",
+      "services": "What I do",
+      "projects": "Projects",
+      "skillset": "Skillset",
+      "work-experience": "Work experience",
+      "github-graph": "GitHub contributions",
+      "contact": "Contact"
+    },
+    "switch_language": "Switch to Turkish",
+    "other_language": "Türkçe",
+    "theme_light": "Light theme",
+    "theme_dark": "Dark theme",
+    "theme_system": "System theme",
+    "hint_move": "move",
+    "hint_run": "open",
+    "hint_close": "close"
   }
 }

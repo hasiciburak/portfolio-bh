@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollSmoother } from "gsap/ScrollSmoother";
 
 import { BrandWordmark } from "@/components/brand-wordmark";
+import { CommandMenuTrigger } from "@/components/command-menu-trigger";
 import { GlassSurface } from "@/components/glass-surface";
 import { ThemeSwitch } from "@/components/theme-switch";
 import { LanguageSwitch } from "@/components/language-switch";
@@ -338,21 +339,28 @@ export const SiteNavigation = () => {
       <div className="relative mx-auto w-full max-w-7xl px-4 pb-3 pt-6 lg:pb-4">
         <div className="flex min-h-11 items-center justify-between gap-3 lg:hidden">
           <BrandWordmark />
-          <button
-            ref={triggerRef}
-            type="button"
-            className={`${MENU_BUTTON} ${styles.menuButton}`}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-main-nav"
-            onClick={() => (menuOpen ? closeMenu() : openMenu())}
-          >
-            <span className="sr-only">
-              {menuOpen ? dict.navigation.close : dict.navigation.menu}
-            </span>
-            {/* Driven by `menuOpen` (intent), not `menuMounted` (presence), so the
-                morph starts on the same frame as the curtain rather than trailing it. */}
-            <MenuToggleIcon open={menuOpen} />
-          </button>
+          <div className="flex items-center gap-1">
+            {/* Gone while the curtain is up: one full-screen surface at a time. */}
+            <CommandMenuTrigger
+              variant="mobile"
+              className={`${MENU_BUTTON} ${menuMounted ? "invisible" : ""}`}
+            />
+            <button
+              ref={triggerRef}
+              type="button"
+              className={`${MENU_BUTTON} ${styles.menuButton}`}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-main-nav"
+              onClick={() => (menuOpen ? closeMenu() : openMenu())}
+            >
+              <span className="sr-only">
+                {menuOpen ? dict.navigation.close : dict.navigation.menu}
+              </span>
+              {/* Driven by `menuOpen` (intent), not `menuMounted` (presence), so the
+                  morph starts on the same frame as the curtain rather than trailing it. */}
+              <MenuToggleIcon open={menuOpen} />
+            </button>
+          </div>
         </div>
 
         {/* Logo left + theme controls right — pill stays geometrically centered. */}
@@ -364,6 +372,7 @@ export const SiteNavigation = () => {
           </div>
           <div className="pointer-events-none absolute right-0 top-1/2 z-[2] flex -translate-y-1/2 items-center gap-3">
             <div className="pointer-events-auto flex items-center gap-3">
+              <CommandMenuTrigger variant="header" />
               <LanguageSwitch variant="header" />
               <ThemeSwitch variant="header" />
             </div>
