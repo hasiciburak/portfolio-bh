@@ -103,10 +103,6 @@ const WhyHireMeSection = () => {
     },
   );
 
-  const handleImageLoaded = () => {
-    ScrollTrigger.refresh();
-  };
-
   const gridTemplate =
     "flex flex-col items-center gap-6 sm:gap-10 lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-center lg:gap-12 xl:gap-16";
 
@@ -125,6 +121,11 @@ const WhyHireMeSection = () => {
    * short phone. Below `lg` this column is stacked under the copy and is the one
    * piece that can afford to give height back.
    */
+  /*
+   * No ScrollTrigger.refresh() on load: `width`/`height` already reserve the square,
+   * so the load moves nothing. A refresh writes the scroll position to 0 and back,
+   * which would interrupt a visitor who is scrolling when the image arrives.
+   */
   const imageCol = (
     <div className="relative flex w-full max-w-[min(240px,30svh)] shrink-0 justify-center pointer-events-none sm:max-w-[min(320px,32svh)] lg:max-w-[445px] lg:justify-self-end">
       <Image
@@ -135,7 +136,6 @@ const WhyHireMeSection = () => {
         sizes="(max-width: 639px) 240px, (max-width: 1023px) 320px, 445px"
         className="h-auto w-full object-contain"
         priority={false}
-        onLoad={handleImageLoaded}
       />
     </div>
   );

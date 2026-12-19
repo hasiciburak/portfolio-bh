@@ -5,6 +5,8 @@ import gsap from "gsap";
 import { useEffect, useRef, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 
+import { LENS_MAP_SIZE } from "@/components/glass-surface";
+
 interface ServicesCursorProps {
   /** The deck the cursor watches. Cards are found underneath it by class. */
   deckRef: RefObject<HTMLElement | null>;
@@ -25,6 +27,7 @@ interface ServicesCursorProps {
  * Firefox get the tint and the rim without the bend.
  */
 const CURSOR_OPTICS: Partial<GlassOptics> = {
+  mapSize: LENS_MAP_SIZE,
   strength: 0.3,
   depth: 0.9,
   curvature: 0.5,
