@@ -1,18 +1,9 @@
 "use client";
 
-import { getCalApi } from "@calcom/embed-react";
-import { useTheme } from "next-themes";
-import { useCallback, useEffect, useRef } from "react";
-
 import { GlassSurface } from "@/components/glass-surface";
 import { useTranslation } from "@/components/language-provider";
-import { CAL_BOOKING_URL, CAL_LINK, CAL_NAMESPACE } from "@/lib/cal";
-
-/**
- * Layout only. Theme is not part of this: `resolvedTheme` is unknown on the
- * server and known on the client, so it is applied after mount via `cal("ui")`.
- */
-const CAL_MODAL_CONFIG = { layout: "month_view" } as const;
+import { useSiteActions } from "@/components/site-actions-provider";
+import { CAL_BOOKING_URL } from "@/lib/cal";
 
 const CalendarIcon = ({ className }: { className?: string }) => (
   <svg
@@ -41,77 +32,24 @@ const CalendarIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-type CalApi = Awaited<ReturnType<typeof getCalApi>>;
-
-const applyTheme = (cal: CalApi, theme: "dark" | "light") => {
-  cal("ui", {
-    theme,
-    hideEventTypeDetails: false,
-    cssVarsPerTheme: {
-      light: { "cal-brand": "#09090b" },
-      dark: { "cal-brand": "#fafafa" },
-    },
-  });
-};
-
 /**
- * Opens the 30-minute Cal.com event in a modal, and keeps a real URL underneath
- * so a visitor without JS still lands on the booking page.
+ * Opens the 30-minute Cal.com event in the site's booking dialog, and keeps a real
+ * URL underneath so a visitor without JS still lands on the booking page.
  *
- * Popup rather than an inline calendar: the contact panel is already a tight
- * two-column layout, and an embedded month view would fight both that geometry
- * and ScrollSmoother. Theme is read from next-themes, not Cal's `auto`, because
- * `auto` follows the OS and this site can disagree with the OS.
- *
- * The embed script is fetched on first intent (hover, focus, touch) rather than
- * on mount. `embed.js` is the page's only third-party request and it sets a
- * Cloudflare cookie the moment it loads, which Lighthouse scored against the
- * whole site for a button most visitors never reach. If a click lands before
- * the script has arrived, the handler holds the navigation and opens the modal
- * once it has.
- *
- * The click is ours in every state — the anchor deliberately carries no
- * `data-cal-link`. Cal's embed listens for that attribute on `document` and
- * opens the modal, but it never calls `preventDefault()`, so on a real anchor
- * the browser followed the `href` too: a modal *and* a new tab, on every click
- * after the first (hover had already loaded the script). One handler, one
- * `preventDefault`, one `cal("modal")` — nothing for a second listener to do.
+ * Nothing from Cal.com loads before the click: its script sets a Cloudflare cookie
+ * the moment it arrives, which Lighthouse scored against the whole site for a
+ * button most visitors never reach. Hover and focus only fetch our own dialog code.
  */
 export const BookCallButton = () => {
   const { dict } = useTranslation();
-  const { resolvedTheme } = useTheme();
+  const { openBooking, preloadBooking } = useSiteActions();
   const copy = dict.contact;
-  const theme: "dark" | "light" = resolvedTheme === "dark" ? "dark" : "light";
-
-  const calRef = useRef<CalApi | null>(null);
-  const loadRef = useRef<Promise<CalApi> | null>(null);
-  /* The theme the load path applies; kept current by the effect below. */
-  const themeRef = useRef(theme);
-
-  /* Idempotent: every intent event funnels into one in-flight load. */
-  const load = useCallback(() => {
-    if (!loadRef.current) {
-      loadRef.current = getCalApi({ namespace: CAL_NAMESPACE }).then((cal) => {
-        applyTheme(cal, themeRef.current);
-        calRef.current = cal;
-        return cal;
-      });
-    }
-    return loadRef.current;
-  }, []);
-
-  /* Theme toggled after the embed arrived: re-apply, otherwise nothing to do. */
-  useEffect(() => {
-    themeRef.current = theme;
-    if (calRef.current) applyTheme(calRef.current, theme);
-  }, [theme]);
 
   const handleClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    // "Open in a new tab" still means the booking page itself.
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    // Already loaded: the cached promise resolves on the next microtask.
-    void load().then((cal) => {
-      cal("modal", { calLink: CAL_LINK, config: CAL_MODAL_CONFIG });
-    });
+    openBooking();
   };
 
   return (
@@ -128,9 +66,9 @@ export const BookCallButton = () => {
           href={CAL_BOOKING_URL}
           target="_blank"
           rel="noopener noreferrer"
-          onPointerEnter={load}
-          onFocus={load}
-          onTouchStart={load}
+          aria-haspopup="dialog"
+          onPointerEnter={preloadBooking}
+          onFocus={preloadBooking}
           onClick={handleClick}
           className="group/book inline-flex items-center gap-2 rounded-full px-4 py-2.5 text-[15px] text-zinc-800 outline-none transition-colors hover:bg-white/30 hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-zinc-950/25 dark:text-white/80 dark:hover:bg-white/[0.08] dark:hover:text-white dark:focus-visible:ring-white/35"
         >

@@ -6,12 +6,19 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { localePath, stripLocalePrefix } from "@/lib/site-metadata";
+import { CommandMenuTrigger } from "@/components/command-menu-trigger";
 import { GlassSurface } from "@/components/glass-surface";
 import { usePrefersReducedMotion } from "@/lib/use-prefers-reduced-motion";
 import { useTranslation } from "./language-provider";
 
 type LanguageSwitchProps = {
   variant: "header" | "drawer";
+  /**
+   * Puts the command menu button at the front of the header capsule. It shares this
+   * pill rather than the theme one, where a fourth glyph beside three would read as
+   * a fourth theme; next to EN and TR an icon is plainly something else.
+   */
+  withCommandMenu?: boolean;
 };
 
 /* Same CSS-driven surfaces as ThemeSwitch, and the same <GlassSurface> capsule
@@ -99,7 +106,7 @@ const LANG_OPTIONS = [
   { id: "tr" as const, label: "TR" },
 ];
 
-export const LanguageSwitch = ({ variant }: LanguageSwitchProps) => {
+export const LanguageSwitch = ({ variant, withCommandMenu = false }: LanguageSwitchProps) => {
   const { lang } = useTranslation();
   const router = useRouter();
   const pathname = usePathname();
@@ -268,6 +275,18 @@ export const LanguageSwitch = ({ variant }: LanguageSwitchProps) => {
   return isDrawer ? (
     control
   ) : (
-    <GlassSurface className="inline-flex rounded-full">{control}</GlassSurface>
+    <GlassSurface className="inline-flex rounded-full">
+      {/* Beside the language group, not in it: it is not a language. The negative
+          margin leaves the same 4px gap the buttons have between themselves. */}
+      {withCommandMenu ? (
+        <div className="-mr-0.5 py-1.5 pl-1.5">
+          <CommandMenuTrigger
+            iconSize={18}
+            className={`flex size-9 items-center justify-center rounded-full outline-none transition-colors duration-200 focus-visible:ring-2 ${INACTIVE_LABEL} ${FOCUS_RING_INACTIVE}`}
+          />
+        </div>
+      ) : null}
+      {control}
+    </GlassSurface>
   );
 };

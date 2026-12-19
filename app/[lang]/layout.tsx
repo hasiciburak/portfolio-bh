@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 
 import { EntranceIntro } from "@/components/entrance-intro";
 import { TabAwayTitle } from "@/components/tab-away-title";
+import { SiteActionsProvider } from "@/components/site-actions-provider";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNavigation } from "@/components/site-navigation";
 import { SmoothScrollProvider } from "@/components/smooth-scroll-provider";
 import { getDictionary, Locale, hasLocale } from "./dictionaries";
 import { LanguageProvider } from "@/components/language-provider";
+import { getProjectListItems } from "@/lib/project-content";
 import { SITE_SOCIAL_LINKS } from "@/lib/social-links";
 import { CV_EDUCATION } from "@/lib/cv";
 import { SKILLSET_ROWS } from "@/lib/skillset-data";
@@ -89,6 +91,11 @@ const RootLayout = async ({
   }
 
   const dict = await getDictionary(lang as Locale);
+
+  // Only what the command menu lists; summaries and galleries stay on the server.
+  const projects = (await getProjectListItems(lang as Locale)).map(
+    ({ name, detailHref }) => ({ name, href: detailHref }),
+  );
 
   /*
    * Tells Google this site is a person rather than a company, which is what turns
@@ -174,11 +181,13 @@ const RootLayout = async ({
       {/* Sits outside SmoothScrollProvider — ScrollSmoother's transform on
           #smooth-content would otherwise break the overlay's `position: fixed`. */}
       <EntranceIntro />
-      <SiteNavigation />
-      <SmoothScrollProvider>
-        {children}
-        <SiteFooter />
-      </SmoothScrollProvider>
+      <SiteActionsProvider projects={projects}>
+        <SiteNavigation />
+        <SmoothScrollProvider>
+          {children}
+          <SiteFooter />
+        </SmoothScrollProvider>
+      </SiteActionsProvider>
     </LanguageProvider>
   );
 };

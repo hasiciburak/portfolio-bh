@@ -284,5 +284,52 @@
       "english": { "name": "İngilizce", "level": "C1 · 4 yıldır iş dili" },
       "german": { "name": "Almanca", "level": "A2" }
     }
+  },
+  "booking": {
+    "open_external": "Cal.com'da aç",
+    "close": "Kapat",
+    "frame_title": "Cal.com randevu takvimi",
+    "loading": "Takvim yükleniyor…",
+    "ready": "Takvim yüklendi",
+    "failed_title": "Takvim yüklenemedi",
+    "failed_body": "İçerik engelleyici ya da bağlantı sorunu olabilir. Aynı takvimi Cal.com'da açabilirsin.",
+    "retry": "Tekrar dene"
+  },
+  "command_menu": {
+    "title": "Komut menüsü",
+    "placeholder": "Sayfa veya komut ara…",
+    "close": "Kapat",
+    "empty": "“{query}” için sonuç yok",
+    "results": "{count} sonuç",
+    "results_one": "1 sonuç",
+    "active": "Seçili",
+    "groups": {
+      "actions": "Hızlı işlemler",
+      "pages": "Sayfalar",
+      "sections": "Ana sayfada",
+      "preferences": "Dil ve tema"
+    },
+    "copy_email": "E-posta adresini kopyala",
+    "copied": "E-posta adresi kopyalandı",
+    "copy_failed": "Adres kopyalanamadı",
+    "download_cv": "CV'yi indir",
+    "case_study": "Proje detayı",
+    "sections": {
+      "why-hire": "Neden benimle çalışmalısın",
+      "services": "Ne yapıyorum",
+      "projects": "Projeler",
+      "skillset": "Yeteneklerim",
+      "work-experience": "İş deneyimi",
+      "github-graph": "GitHub katkıları",
+      "contact": "İletişim"
+    },
+    "switch_language": "İngilizceye geç",
+    "other_language": "English",
+    "theme_light": "Açık tema",
+    "theme_dark": "Koyu tema",
+    "theme_system": "Sistem teması",
+    "hint_move": "gez",
+    "hint_run": "aç",
+    "hint_close": "kapat"
   }
 }
