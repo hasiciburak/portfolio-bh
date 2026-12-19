@@ -30,7 +30,7 @@ gsap.registerPlugin(ScrollSmoother);
  * this subtree, so the gate reopened each time).
  */
 const MENU_BUTTON =
-  "rounded-full p-2 text-zinc-950 hover:bg-zinc-900/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950/35 focus-visible:ring-offset-2 focus-visible:ring-offset-zinc-50 dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-white/50 dark:focus-visible:ring-offset-black/70";
+  "flex h-10 items-center justify-center rounded-full text-zinc-950 hover:bg-zinc-900/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950/35 dark:text-white dark:hover:bg-white/10 dark:focus-visible:ring-white/50";
 
 const MENU_TAIL_LINK =
   "rounded-lg text-zinc-600 hover:text-zinc-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-950/25 dark:text-white/72 dark:hover:text-white dark:focus-visible:ring-white/30";
@@ -339,16 +339,21 @@ export const SiteNavigation = () => {
       <div className="relative mx-auto w-full max-w-7xl px-4 pb-3 pt-6 lg:pb-4">
         <div className="flex min-h-11 items-center justify-between gap-3 lg:hidden">
           <BrandWordmark />
-          <div className="flex items-center gap-1">
-            {/* Gone while the curtain is up: one full-screen surface at a time. */}
+          {/* One capsule for both controls. Flat, not <GlassSurface>: a lens here
+              would be a new one for phones to redraw on every scroll frame. */}
+          <div className="flex items-center rounded-full border border-zinc-950/10 bg-white/60 p-px dark:border-white/15 dark:bg-white/[0.06]">
+            {/* Folds away while the curtain is up: one full-screen surface at a time.
+                The capsule is right-aligned, so the toggle itself does not move. */}
             <CommandMenuTrigger
-              variant="mobile"
-              className={`${MENU_BUTTON} ${menuMounted ? "invisible" : ""}`}
+              iconSize={20}
+              className={`${MENU_BUTTON} overflow-hidden transition-[width,opacity,visibility] duration-200 motion-reduce:transition-none ${
+                menuMounted ? "invisible w-0 opacity-0" : "w-10"
+              }`}
             />
             <button
               ref={triggerRef}
               type="button"
-              className={`${MENU_BUTTON} ${styles.menuButton}`}
+              className={`${MENU_BUTTON} ${styles.menuButton} w-10`}
               aria-expanded={menuOpen}
               aria-controls="mobile-main-nav"
               onClick={() => (menuOpen ? closeMenu() : openMenu())}
@@ -372,8 +377,7 @@ export const SiteNavigation = () => {
           </div>
           <div className="pointer-events-none absolute right-0 top-1/2 z-[2] flex -translate-y-1/2 items-center gap-3">
             <div className="pointer-events-auto flex items-center gap-3">
-              <CommandMenuTrigger variant="header" />
-              <LanguageSwitch variant="header" />
+              <LanguageSwitch variant="header" withCommandMenu />
               <ThemeSwitch variant="header" />
             </div>
           </div>

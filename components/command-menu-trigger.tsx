@@ -1,73 +1,49 @@
 "use client";
 
-import { GlassSurface } from "@/components/glass-surface";
 import { useTranslation } from "@/components/language-provider";
 import { useSiteActions } from "@/components/site-actions-provider";
 import { useShortcutLabel } from "@/lib/use-shortcut-label";
 
-const SearchIcon = ({ size }: { size: number }) => (
-  <svg
-    className="shrink-0"
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    aria-hidden
-  >
-    <circle cx={11} cy={11} r={6.5} stroke="currentColor" strokeWidth={1.75} />
-    <path d="M16 16l4.5 4.5" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" />
-  </svg>
-);
-
 /**
- * The visible way into the command menu. `header` is the same glass capsule as the
- * language and theme switches; `mobile` is the bare icon beside the hamburger.
+ * The visible way into the command menu. Only the button: it always sits inside a
+ * capsule it shares with other header controls, and takes its size and colours from
+ * them through `className`.
  */
 export const CommandMenuTrigger = ({
-  variant,
-  className = "",
+  iconSize,
+  className,
 }: {
-  variant: "header" | "mobile";
-  className?: string;
+  iconSize: number;
+  className: string;
 }) => {
   const { dict } = useTranslation();
   const { openCommandMenu, preloadCommandMenu } = useSiteActions();
   const shortcut = useShortcutLabel();
+  const { title } = dict.command_menu;
 
-  const isHeader = variant === "header";
-
-  const button = (
+  return (
     <button
       type="button"
       aria-haspopup="dialog"
-      aria-label={dict.command_menu.title}
+      aria-label={title}
       aria-keyshortcuts="Meta+K Control+K"
-      title={dict.command_menu.title}
+      title={shortcut ? `${title} (${shortcut})` : title}
       onClick={openCommandMenu}
       onPointerEnter={preloadCommandMenu}
       onFocus={preloadCommandMenu}
-      className={
-        isHeader
-          ? "flex h-12 min-w-12 items-center justify-center gap-2 rounded-full px-[15px] text-zinc-600 outline-none transition-colors hover:text-zinc-950 focus-visible:ring-2 focus-visible:ring-zinc-950/25 dark:text-white/72 dark:hover:text-white dark:focus-visible:ring-white/30"
-          : className
-      }
+      className={className}
     >
-      <SearchIcon size={isHeader ? 18 : 22} />
-      {isHeader ? (
-        // Fixed width: the label is only known after hydration and must not shift the row.
-        <kbd
-          aria-hidden
-          className="hidden w-10 whitespace-nowrap text-center font-sans text-xs font-medium xl:inline-block"
-        >
-          {shortcut}
-        </kbd>
-      ) : null}
+      <svg
+        className="shrink-0"
+        width={iconSize}
+        height={iconSize}
+        viewBox="0 0 24 24"
+        fill="none"
+        aria-hidden
+      >
+        <circle cx={11} cy={11} r={6.5} stroke="currentColor" strokeWidth={1.75} />
+        <path d="M16 16l4.5 4.5" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" />
+      </svg>
     </button>
-  );
-
-  return isHeader ? (
-    <GlassSurface className="inline-flex rounded-full">{button}</GlassSurface>
-  ) : (
-    button
   );
 };
